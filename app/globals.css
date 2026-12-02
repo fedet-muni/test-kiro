@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── Dark mode: class-based for next-themes ─── */
+@variant dark (&:where(.dark, .dark *));
 
+/* ─── Design tokens ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Base colors */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+
+  /* Accent: violet/indigo */
+  --color-accent:          #7c3aed; /* violet-700 */
+  --color-accent-light:    #8b5cf6; /* violet-500 */
+  --color-accent-glow:     rgba(124, 58, 237, 0.25);
+
+  /* Surface */
+  --color-surface:         var(--surface);
+  --color-surface-hover:   var(--surface-hover);
+  --color-border:          var(--border);
+  --color-muted:           var(--muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Light theme variables ─── */
+:root {
+  --bg:            #fafafa;
+  --fg:            #0f0f0f;
+  --surface:       #f4f4f5;
+  --surface-hover: #e4e4e7;
+  --border:        #e4e4e7;
+  --muted:         #71717a;
+}
+
+/* ─── Dark theme variables ─── */
+.dark {
+  --bg:            #0a0a0f;
+  --fg:            #f4f4f5;
+  --surface:       #18181b;
+  --surface-hover: #27272a;
+  --border:        #27272a;
+  --muted:         #a1a1aa;
+}
+
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ─── Focus ring ─── */
+:focus-visible {
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Scroll offset for sticky nav ─── */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* ─── Reduced motion kill-switch ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

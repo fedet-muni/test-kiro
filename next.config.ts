@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  allowedDevOrigins: ['heliographical-livingly-margarete.ngrok-free.dev'],
   turbopack: {
     rules: {
       "*.css": {
